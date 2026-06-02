@@ -1,0 +1,11 @@
+{
+  "name": "infra",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "up": "docker compose --env-file .env -f docker-compose.yml -p shared-infra up -d",
+    "down": "docker compose --env-file .env -f docker-compose.yml -p shared-infra down",
+    "recreate:postgres": "docker compose --env-file .env -f docker-compose.yml -p shared-infra up -d --force-recreate postgres",
+    "logs": "docker compose --env-file .env -f docker-compose.yml -p shared-infra logs -f"
+  }
+}
